@@ -1,0 +1,109 @@
+/* ReproSense — Global Design System */
+:root {
+  --bg-void: #020508;
+  --bg-base: #050a0f;
+  --bg-panel: #0a1520;
+  --bg-panel2: #0d1b2a;
+  --bg-elevated: #112233;
+  --bg-highlight: #162840;
+
+  --border-dim: #1a3050;
+  --border-mid: #1e4060;
+  --border-bright: #2a5580;
+
+  --accent-cyan: #00e5ff;
+  --accent-cyan-dim: #00b8d4;
+  --accent-green: #00ff88;
+  --accent-green-dim: #00cc6a;
+  --accent-orange: #ff6d00;
+  --accent-orange-dim: #e65c00;
+  --accent-red: #ff1744;
+  --accent-red-dim: #d50000;
+  --accent-yellow: #ffd600;
+  --accent-purple: #7c4dff;
+  --accent-teal: #1de9b6;
+
+  --text-primary: #e8f4ff;
+  --text-secondary: #7ab3d4;
+  --text-muted: #3a6080;
+  --text-dim: #1e3d5a;
+
+  --font-display: 'Orbitron', monospace;
+  --font-ui: 'Rajdhani', sans-serif;
+  --font-mono: 'Share Tech Mono', monospace;
+
+  --glow-cyan: 0 0 20px rgba(0, 229, 255, 0.4);
+  --glow-green: 0 0 20px rgba(0, 255, 136, 0.4);
+  --glow-red: 0 0 20px rgba(255, 23, 68, 0.5);
+  --glow-orange: 0 0 20px rgba(255, 109, 0, 0.4);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--bg-panel); }
+::-webkit-scrollbar-thumb { background: var(--border-mid); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent-cyan-dim); }
+
+/* Leaflet override */
+.leaflet-container { background: #040d18 !important; font-family: var(--font-mono) !important; }
+.leaflet-control-zoom a { background: var(--bg-panel2) !important; color: var(--accent-cyan) !important; border-color: var(--border-mid) !important; font-family: var(--font-display) !important; }
+.leaflet-control-zoom a:hover { background: var(--bg-elevated) !important; box-shadow: var(--glow-cyan) !important; }
+.leaflet-popup-content-wrapper { background: var(--bg-panel2) !important; color: var(--text-primary) !important; border: 1px solid var(--border-bright) !important; border-radius: 4px !important; box-shadow: var(--glow-cyan) !important; }
+.leaflet-popup-tip { background: var(--bg-panel2) !important; }
+.leaflet-control-attribution { background: rgba(5,10,15,0.8) !important; color: var(--text-muted) !important; font-size: 9px !important; }
+
+/* Animations */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+@keyframes rotate-ring {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes data-flow {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 0% -200%; }
+}
+@keyframes alert-flash {
+  0%, 100% { border-color: var(--accent-red); box-shadow: var(--glow-red); }
+  50% { border-color: transparent; box-shadow: none; }
+}
+
+.animate-fade-in { animation: fade-in-up 0.4s ease forwards; }
+.animate-pulse { animation: pulse-glow 2s ease-in-out infinite; }
+.animate-blink { animation: blink 1s step-end infinite; }
+
+/* Utility */
+.mono { font-family: var(--font-mono); }
+.display { font-family: var(--font-display); }
+.text-cyan { color: var(--accent-cyan); }
+.text-green { color: var(--accent-green); }
+.text-red { color: var(--accent-red); }
+.text-orange { color: var(--accent-orange); }
+.text-yellow { color: var(--accent-yellow); }
+.text-muted { color: var(--text-muted); }
+.text-secondary { color: var(--text-secondary); }

@@ -1,0 +1,206 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# HackONit — Integrated AI Surveillance Platform
+# .gitignore — Files to exclude from git tracking
+# ═══════════════════════════════════════════════════════════════════════════════
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# Python (CrimeDetector)
+# ─────────────────────────────────────────────────────────────────────────────────
+
+# Virtual environments
+CrimeDetector/venv/
+CrimeDetector/env/
+CrimeDetector/.venv/
+
+# Python bytecode and caches
+CrimeDetector/__pycache__/
+CrimeDetector/**/__pycache__/
+CrimeDetector/**/*.py[cod]
+CrimeDetector/**/*$py.class
+CrimeDetector/*.egg-info/
+CrimeDetector/dist/
+CrimeDetector/build/
+
+# Python unit test / coverage reports
+CrimeDetector/.coverage
+CrimeDetector/.pytest_cache/
+CrimeDetector/htmlcov/
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# Node.js (ReproSense)
+# ─────────────────────────────────────────────────────────────────────────────────
+
+# Dependencies
+ReproSense/node_modules/
+ReproSense/npm-debug.log
+ReproSense/yarn-error.log
+
+# Production build
+ReproSense/build/
+ReproSense/dist/
+
+# Environment variables
+ReproSense/.env
+ReproSense/.env.local
+ReproSense/.env.development.local
+ReproSense/.env.test.local
+ReproSense/.env.production.local
+
+# Cache
+ReproSense/.eslintcache
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# C++ (GeoVision)
+# ─────────────────────────────────────────────────────────────────────────────────
+
+# CMake build directory
+GeoVision/build/
+GeoVision/cmake-build-debug/
+GeoVision/cmake-build-release/
+
+# C++ object files
+GeoVision/**/*.o
+GeoVision/**/*.obj
+GeoVision/**/*.so
+GeoVision/**/*.dylib
+GeoVision/**/*.dll
+
+# Executables
+GeoVision/**/*.exe
+GeoVision/**/*.a
+GeoVision/**/*.lib
+
+# VS Code / Visual Studio
+GeoVision/.vscode/
+GeoVision/.vs/
+GeoVision/*.sln
+GeoVision/*.vcxproj
+GeoVision/*.vcxproj.filters
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# Model Weights (LARGE FILES — should not be committed)
+# ─────────────────────────────────────────────────────────────────────────────────
+
+# YOLOv8 weights (>100MB)
+CrimeDetector/model_weights/yolov8*.pt
+CrimeDetector/yolov8*.pt
+
+# Crime detection weights (>200MB)
+CrimeDetector/model_weights/crime_detect.pt
+
+# Re-ID weights (>100MB)
+CrimeDetector/model_weights/osnet*.pt
+
+# GeoVision road network (>1GB)
+GeoVision/data/*.bin
+GeoVision/data/*.pb
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# Logs
+# ─────────────────────────────────────────────────────────────────────────────────
+
+*.log
+*.log.*
+logs/
+CrimeDetector/logs/
+GeoVision/logs/
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# OS-Specific Files
+# ─────────────────────────────────────────────────────────────────────────────────
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Windows
+Thumbs.db
+Desktop.ini
+*.lnk
+$RECYCLE.BIN/
+
+# Linux
+.directory
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# IDE & Editor
+# ─────────────────────────────────────────────────────────────────────────────────
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Visual Studio
+.vs/
+*.user
+*.userprefs
+
+# PyCharm / JetBrains
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-project
+*.sublime-workspace
+
+# vim / neovim
+.swp
+.swo
+*~
+.nvimrc
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# Temporary Files
+# ─────────────────────────────────────────────────────────────────────────────────
+
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# Project-Specific Files
+# ─────────────────────────────────────────────────────────────────────────────────
+
+# Camera stream temporary files
+CrimeDetector/temp/
+CrimeDetector/tmp/
+
+# Database files (if using local DB for testing)
+*.db
+*.sqlite
+*.sqlite3
+
+# Cache directories
+.cache/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+
+# Configuration overrides (local)
+CrimeDetector/config.local.py
+ReproSense/.env.local
+
+# ─────────────────────────────────────────────────────────────────────────────────
+# IMPORTANT: What TO commit
+# ─────────────────────────────────────────────────────────────────────────────────
+# ✓ Source code (.py, .js, .cpp, .h)
+# ✓ Configuration templates (config.py, cameras.json)
+# ✓ Dependencies lists (requirements.txt, package.json, CMakeLists.txt)
+# ✓ Documentation (README.md, docs/)
+# ✓ Tests
+# ✓ Lightweight reference models / configs (if < 10MB)
+#
+# ✗ Model weights (.pt, .bin files — see above)
+# ✗ node_modules/, venv/
+# ✗ Build artifacts
+# ✗ Large binary files (>10MB)
+# ═══════════════════════════════════════════════════════════════════════════════
